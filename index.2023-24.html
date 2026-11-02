@@ -14,7 +14,7 @@
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link rel="stylesheet" href="css/estil.css">
  <link rel="manifest" href="manifest.json">
- <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js"></script>
 </head>
 
 <body>
@@ -28,15 +28,9 @@
      <h2 id="ENG"></h2>
      <div class="course__content">
        <div class="dashboard">
-
          <div id="00.023" class="subject u-clearfix" include-html="./done/ENG-expandable-A1.1.html"></div>
          <div id="00.024" class="subject u-clearfix" include-html="./done/ENG-expandable-A1.2.html"></div>
          <div id="00.025" class="subject u-clearfix" include-html="./done/ENG-expandable-A2.1.html"></div>
-
-         <div id="00.096" class="subject subject--wip">
-           <h3>English A2.2</h3>
-         </div>
-
        </div>
      </div>
    </div>
@@ -45,24 +39,10 @@
      <h2 id="MUEI"></h2>
      <div class="course__content">
        <div class="dashboard">
-
          <div id="05.582" class="subject subject--level" include-html="./done/05.582.html"></div>
          <div id="M1.207" class="subject" include-html="./done/M1.207.html"></div>
          <div id="M1.208" class="subject" include-html="./done/M1.208.html"></div>
          <div id="M1.204" class="subject" include-html="./done/M1.204.html"></div>
-
-         <div id="M1.306" class="subject subject--wip">
-           <h3>
-             <a href="http://hdl.handle.net/10609/69045" target="_blank" rel="noopener noreferrer">Plataformes de publicació i distribució</a>
-           </h3>
-         </div>
-
-         <div id="M1.203" class="subject subject--wip">
-           <h3>
-             Tècniques avançades d'enginyeria del programari
-           </h3>
-         </div>
-
        </div>
      </div>
    </div>
@@ -70,45 +50,7 @@
    <div class="course course--static">
      <h2 id="MUDLAW"></h2>
      <div class="course__content">
-       <div class="dashboard">
-
-         <div id="M1.909" class="subject subject--wip">
-           <h3>
-             Disseny d'interfícies interactives
-           </h3>
-         </div>
-
-         <div id="M4.252" class="subject subject--wip">
-           <h3>
-             HTML i CSS
-           </h3>
-         </div>
-
-         <div id="M4.253" class="subject subject--wip">
-           <h3>
-             Programació JavaScript per a programadors
-           </h3>
-         </div>
-
-         <div id="M4.255" class="subject subject--wip">
-           <h3>
-             Desenvolupament back-end amb PHP
-           </h3>
-         </div>
-
-         <div id="M4.254" class="subject subject--wip">
-           <h3>
-             Desenvolupament front-end amb frameworks JavaScript
-           </h3>
-         </div>
-
-         <div id="M4.257" class="subject subject--wip">
-           <h3>
-             Eines HTML i CSS I
-           </h3>
-         </div>
-
-       </div>
+       <div class="dashboard"></div>
      </div>
    </div>
 
@@ -119,25 +61,6 @@
  </main>
  <footer include-html="./footer.html"></footer>
 
-<script>
-  // Semestres que es volen ressaltar a la gràfica de barres
-  const anysRessaltats = ['23/24-1', '23/24-2'];
-
-  // Preu matrícula
-  const preuMatricula = {
-    'ENG': 1205.91,
-    'MISTIC': 624.85,
-    'MNET': 3200,
-    'MUDLAW': 2517.74,
-    'MUEI': 2350.45,
-    'MUPLL': 3695.85
-  };
-
-  // Configuració de la gràfica circular de percentatge de crèdits
-  const pieChartConfig = {
-    title: "Distribució dels crèdits del curs 2023-2024"
-  };
-</script>
 <script src="script/main.js" defer></script>
 </body>
 </html>

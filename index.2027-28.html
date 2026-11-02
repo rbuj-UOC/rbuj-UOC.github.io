@@ -14,7 +14,7 @@
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link rel="stylesheet" href="css/estil.css">
  <link rel="manifest" href="manifest.json">
- <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js"></script>
 </head>
 
 <body>
@@ -24,38 +24,22 @@
 
    <div id="dashboard"></div>
 
-   <div class="course course--static">
+   <div class="course">
      <h2 id="MUBB"></h2>
      <div class="course__content">
        <div class="dashboard">
 
-         <div id="M0.155" class="subject subject--validated">
-           <h3>Inferència estadística</h3>
-         </div>
-
-         <div id="M0.163" class="subject subject--validated">
-           <h3>Machine Learning</h3>
-         </div>
-
-         <div id="M0.152" class="subject subject--validated">
-           <h3>Programació per a la bioinformàtica</h3>
-         </div>
-
-         <div id="M0.150" class="subject">
-           <h3>Biologia molecular</h3>
-         </div>
-
-         <div id="M0.153" class="subject">
-           <h3>Programari per a l'anàlisi de dades</h3>
-         </div>
+         <div id="M0.155" class="subject subject--validated" include-html="./done/M0.155.html"></div>
+         <div id="M0.163" class="subject subject--validated" include-html="./done/M0.163.html"></div>
+         <div id="M0.152" class="subject subject--validated" include-html="./done/M0.152.html"></div>
+         <div id="M0.150" class="subject" include-html="./done/M0.150.html"></div>
+         <div id="M0.153" class="subject" include-html="./done/M0.153.html"></div>
 
          <div id="M7.159" class="subject">
            <h3>Biologia estructural</h3>
          </div>
 
-         <div id="M7.154" class="subject">
-           <h3>Genòmica computacional</h3>
-         </div>
+         <div id="M7.154" class="subject" include-html="./done/M7.154.html"></div>
 
          <div id="M0.156" class="subject">
            <h3>Regressió, models i mètodes</h3>
@@ -65,34 +49,20 @@
            <h3>Anàlisi de dades òmiques</h3>
          </div>
 
-         <div id="M0.167" class="subject subject--wip">
-           <h3>TFM</h3>
-         </div>
-
        </div>
      </div>
    </div>
 
-   <div class="course course--static">
+   <div class="course">
      <h2 id="MUCP"></h2>
      <div class="course__content">
        <div class="dashboard">
 
-         <div id="M1.701" class="subject">
-           <h3>Privadesa</h3>
-         </div>
-
-         <div id="M1.709" class="subject subject--validated">
-           <h3>Sistemes de gestió de la seguretat</h3>
-         </div>
-
-         <div id="M1.769" class="subject">
-           <h3>Legislació i protecció de dades</h3>
-         </div>
-
-         <div id="M1.772" class="subject">
-           <h3>Seguretat i pentesting de servidors de dades</h3>
-         </div>
+         <div id="M1.701" class="subject" include-html="./done/M1.701.html"></div>
+         <div id="M1.709" class="subject subject--validated" include-html="./done/M1.709.html"></div>
+         <div id="M1.204-b" class="subject subject--validated" include-html="./done/M1.204-b.html"></div>
+         <div id="M1.769" class="subject" include-html="./done/M1.769.html"></div>
+         <div id="M1.772" class="subject" include-html="./done/M1.772.html"></div>
 
          <div id="M1.711" class="subject">
            <h3>Anàlisi forense</h3>
@@ -104,14 +74,6 @@
 
          <div id="M1.773" class="subject">
            <h3>Seguretat i pentesting de sistemes</h3>
-         </div>
-
-         <div id="M1.777" class="subject">
-           <h3>Seguretat en cloud computing</h3>
-         </div>
-
-         <div id="M1.779" class="subject subject--wip">
-           <h3>TFM</h3>
          </div>
 
        </div>
@@ -143,33 +105,18 @@
            </h3>
          </div>
 
-         <div id="M1.731" class="subject subject--wip">
-           <h3>
-             Direcció estratègica de sistemes i tecnologies de la informació
-           </h3>
-         </div>
+        </div>
+      </div>
+   </div>
 
-         <div id="M1.200" class="subject subject--wip">
-           <h3>
-             Gestió avançada de projectes TIC
-           </h3>
-         </div>
+   <div class="course course--static">
+     <h2 id="FC"></h2>
+     <div class="course__content">
+       <div class="dashboard">
 
-         <div id="M1.205" class="subject subject--wip">
+         <div id="OP.304" class="subject">
            <h3>
-             Simulació
-           </h3>
-         </div>
-
-         <div id="M1.210" class="subject subject--wip">
-           <h3>
-             Sistemes distribuïts a gran escala
-           </h3>
-         </div>
-
-         <div id="M1.203" class="subject subject--wip">
-           <h3>
-             Tècniques avançades d'enginyeria del programari
+             Claus de la IA generativa en les TIC
            </h3>
          </div>
 
@@ -177,8 +124,6 @@
       </div>
    </div>
 
-   <div class="course" include-html="./done/MUBB-expandable.html"></div>
-   <div class="course" include-html="./done/MUCP-expandable.html"></div>
    <div class="course" include-html="./done/MUCD-expandable.html"></div>
    <div class="course" include-html="./done/Python-expandable.html"></div>
    <div class="course" include-html="./done/JavaScript-expandable.html"></div>
@@ -190,30 +135,6 @@
  </main>
  <footer include-html="./footer.html"></footer>
 
-<script>
-  // Semestres que es volen ressaltar a la gràfica de barres
-  const anysRessaltats = ['27/28-1', '27/28-2'];
-
-  // Preu matrícula
-  const preuMatricula = {
-    'ENG': 1205.91,
-    'JavaScript': 371,
-    'MISTIC': 624.85,
-    'MNET': 3200,
-    'MUBB': 3722.24,
-    'MUCD': 4431.35,
-    'MUCP': 3895.06,
-    'MUDLAW': 4575.17,
-    'MUEI-24': 4442.08,
-    'MUPLL': 3695.85,
-    'Python': 371
-  };
-
-  // Configuració de la gràfica circular de percentatge de crèdits
-  const pieChartConfig = {
-    title: "Distribució dels crèdits del curs 2027-2028"
-  };
-</script>
 <script src="script/main.js" defer></script>
 </body>
 </html>
