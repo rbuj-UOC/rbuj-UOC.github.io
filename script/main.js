@@ -1,6 +1,6 @@
 // Dades de totes les gràfiques amb les estadístiques dels màsters
 const courses = [
-  { title: "Escola d'idiomes: English", label: "ENG", totals: 48, preu: 1205.91 },
+  { title: "Escola d'idiomes: English", label: "ENG", totals: 32, preu: 1205.91 },
   { title: "Escola de programació: JavaScript", label: "JavaScript", totals: 36, preu: 371 },
   { title: "Escola de programació: Python", label: "Python", totals: 36, preu: 371 },
   { title: "Formació complementària", label: "FC", totals: 1, preu: 241.50 },
@@ -8,7 +8,7 @@ const courses = [
   { title: "Màster interuniversitari en seguretat de les TIC", label: "MISTIC", totals: 60, preu: 624.85 },
   { title: "Màster universitari en analisi i visualització de dades aplicades", label: "MUVDA", totals: 60, preu: 0 },
   { title: "Màster universitari en bioinformàtica i bioestadística", label: "MUBB", totals: 60, preu: 3722.34 },
-  { title: "Màster universitari en ciberseguretat i privadesa", label: "MUCP", totals: 60, preu: 3895.06 },
+  { title: "Màster universitari en ciberseguretat i privadesa", label: "MUCP", totals: 66, preu: 3895.06 },
   { title: "Màster universitari en ciències de dades", label: "MUCD", totals: 72, preu: 4213.20 },
   { title: "Màster universitari en desenvolupament de llocs i aplicacions web", label: "MUDLAW", totals: 60, preu: 4575.17 },
   { title: "Màster universitari en enginyeria informàtica", label: "MUEI", totals: 80, preu: 2945.41 },
@@ -108,6 +108,7 @@ const subjects = [
   /* MUCP */
   { id: "M1.771", name: "Privadesa", credits: 6 },
   { id: "M1.709", name: "Sistemes de gestió de la seguretat", credits: 6 },
+  { id: "M1.204-b", name: "Intel·ligència artificial avançada", credits: 6 },
   { id: "M1.769", name: "Legislació i protecció de dades", credits: 6 },
   { id: "M1.772", name: "Seguretat i pentesting de servidors de dades", credits: 6 },
   { id: "M1.773", name: "Seguretat i pentesting de sistemes", credits: 6 },
@@ -146,8 +147,7 @@ function generarMenuNavegacio() {
     { href: "index.2024-25.html", label: "2024/25" },
     { href: "index.2025-26.html", label: "2025/26" },
     { href: "index.html", label: "2026/27" },
-    { href: "index.2027-28.Q1.html", label: "2027-1" },
-    { href: "index.2027-28.Q2.html", label: "2027-2" },
+    { href: "index.2027-28.html", label: "2027/28" },
     { href: "index.2028-29.Q1.html", label: "2028-1" },
     { href: "index.2028-29.Q2.html", label: "2028-2" }
   ];
@@ -242,7 +242,8 @@ function calcularCredits() {
       const subjectId = el.id; // coincideix amb subjects[].id
 
       const subject = subjects.find(s => s.id === subjectId);
-      if (subject) total += subject.credits;
+      // skip elements with class "subject--tbd"
+      if (subject && !el.classList.contains('subject--tbd')) total += subject.credits;
     });
 
     return total;
@@ -420,8 +421,8 @@ function plotGraficaCredits() {
             "index.2025-26.html",
             "index.html",
             "index.html",
-            "index.2027-28.Q1.html",
-            "index.2027-28.Q2.html",
+            "index.2027-28.html",
+            "index.2027-28.html",
             "index.2028-29.Q1.html",
             "index.2028-29.Q2.html"
           ];

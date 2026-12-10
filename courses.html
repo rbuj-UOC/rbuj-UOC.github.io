@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cursos</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 840px;
+      margin-bottom: 2rem;
+      table-layout: fixed;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+    th.hours, td.hours {
+      text-align: right;
+    }
+    th { background: #f4f4f4; }
+    tfoot td { font-weight: bold; background: #fafafa; }
+    caption { font-size: 1.2rem; font-weight: bold; text-align: left; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div id="course-tables"></div>
+
+  <script>
+    const courses = [
+      /* AWS */
+      { name: "Cloud Essentials", hours: 22, url: "https://www.credly.com/badges/2c4274fd-0280-43c7-837d-848f34dd4dbe", group: "AWS" },
+      { name: "Cloud Foundations", hours: 20, url: "https://www.credly.com/badges/0652fefe-49dc-4690-9394-439db1a1d47d", group: "AWS" },
+      /* Cisco */
+      { name: "AI Fundamentals: Language and Vision in AI", hours: 10, url: "https://www.credly.com/badges/8c28d589-3bb4-4791-b273-a3aee520523c", group: "Cisco" },
+      { name: "AI Fundamentals: Foundations for Understanding AI", hours: 9, url: "https://www.credly.com/badges/37a64a40-ae39-48c5-8f0b-afe822914ced", group: "Cisco" },
+      { name: "C++ Essentials 1", hours: 42, url: "https://www.credly.com/badges/88d13b8c-f896-4845-89d6-b1b47eff9ff0", group: "Cisco" },
+      { name: "C++ Essentials 2", hours: 42, url: "https://www.credly.com/badges/af5f1837-dbc9-40bc-91ea-72135a5e62f5", group: "Cisco" },
+      { name: "C++ Advanced", hours: 70, url: "https://www.credly.com/badges/274ef9aa-1fdb-44f6-8965-9f1e5ea3bfbd", group: "Cisco" },
+      { name: "CSS Essentials", hours: 30, url: "https://www.credly.com/badges/c3fd28ad-26c3-444c-86f7-c7ea3b59c575", group: "Cisco" },
+      { name: "Data Science Essentials With Python", hours: 40, url: "https://www.credly.com/badges/1220ac6d-3987-4b4c-a3ce-b951a8e58811", group: "Cisco" },
+      { name: "Ethical Hacker", hours: 70, url: "https://www.credly.com/badges/08a055ae-de75-49d0-a872-4f9c2ed9febf", group: "Cisco" },
+      { name: "HTML Essentials", hours: 30, url: "https://www.credly.com/badges/a3ebe401-f4bc-41fc-ab41-06079ba9219a", group: "Cisco" },
+      { name: "Introduction to Cybersecurity", hours: 6, url: "https://www.credly.com/badges/6d068ca3-430b-47cd-b9a0-98f954ca901c", group: "Cisco" },
+      { name: "Introduction to Data Science", hours: 6, url: "https://www.credly.com/badges/5a7c5100-19f5-4fbb-b614-16c8766e3685", group: "Cisco" },
+      { name: "Introduction to IoT", hours: 6, url: "https://www.credly.com/badges/eb10a635-576d-4ad9-9720-a98c2bc1713f", group: "Cisco" },
+      { name: "Introduction to Modern AI", hours: 6, url: "https://www.credly.com/badges/e8ad8423-e917-4f6e-ae83-c13e7bc64fca", group: "Cisco" },
+      { name: "JavaScript Essentials 1", hours: 40, url: "https://www.credly.com/badges/67c02348-282f-4e2a-90b8-7526e750da8f", group: "Cisco" },
+      { name: "JavaScript Essentials 2", hours: 50, url: "https://www.credly.com/badges/ee412388-d75b-4289-9091-715b9a8ed639", group: "Cisco" },
+      { name: "Junior Cybersecurity Analyst Career Path", hours: 120, url: "https://www.credly.com/badges/449736a4-7f39-4e45-a5e1-3074f5e77426", group: "Cisco" },
+      { name: "Linux Essentials", hours: 70, url: "https://www.credly.com/badges/6e1c3faf-1920-4763-92d9-d6e77c9a0e19", group: "Cisco" },
+      { name: "Linux I", hours: 70, url: "https://www.credly.com/badges/f1f78c45-9790-45a0-bc6f-aaa77d46ace5", group: "Cisco" },
+      { name: "Linux II", hours: 70, url: "https://www.credly.com/badges/036b83e8-eb3e-440d-8de4-517fca6235ac", group: "Cisco" },
+      { name: "Network Technician Career Path", hours: 70, url: "https://www.credly.com/badges/5ca38d16-71a3-4aaa-be52-546e118d184b", group: "Cisco" },
+      { name: "Python Essentials 1", hours: 30, url: "https://www.credly.com/badges/3a1778b7-feda-4875-a835-aa451ee80d36", group: "Cisco" },
+      { name: "Python Essentials 2", hours: 40, url: "https://www.credly.com/badges/778d79bf-e6b8-4d98-b9b5-022ba8e929e7", group: "Cisco" },
+      /* Datacamp */
+      { name: "Análisis de datos genómicos en R", hours: 16, url: "https://www.datacamp.com/completed/statement-of-accomplishment/track/c0bb7e72bab0c7993014e8a6e59585e74f93e4dd?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa", group: "Datacamp" },
+      { name: "Big data con PySpark", hours: 25, url: "https://www.datacamp.com/completed/statement-of-accomplishment/track/149d9ee8bc44d674a8826cb356d32b73a50df021?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa", group: "Datacamp" },
+      { name: "Desarrollador de R", hours: 52, url: "https://www.datacamp.com/completed/statement-of-accomplishment/track/faa30b105bc3ae93962310bd92fd33b32baee336?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa", group: "Datacamp" },
+      { name: "Fundamentos de Git", hours: 7, url: "https://www.datacamp.com/completed/statement-of-accomplishment/track/2da2c0dfd45e732993e6c454e2207c043a2bb262?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa", group: "Datacamp" },
+      { name: "Fundamentos de GitHub", hours: 10, url: "https://www.datacamp.com/completed/statement-of-accomplishment/track/3eca7885e175e641908adfaffe917185c406224f?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa", group: "Datacamp" },
+      { name: "Fundamentos de programación en Python", hours: 16, url: "https://www.datacamp.com/completed/statement-of-accomplishment/track/702fed770d30fc6353d1bad3413407cb8adb27e0?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa", group: "Datacamp" },
+      { name: "Fundamentos de programación en R", hours: 22, url: "https://www.datacamp.com/completed/statement-of-accomplishment/track/7c588ac34eba38c49079a311130a58e54b7980e2?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa", group: "Datacamp" },
+      { name: "Certificación Data Analyst Associate", hours: 0, url: "https://www.datacamp.com/certificate/DAA0010280322809", group: "Datacamp" },
+      { name: "Certificación Data Engineer Associate", hours: 0, url: "https://www.datacamp.com/certificate/DEA0017582058106", group: "Datacamp" },
+      { name: "Certificación Data Scientist Associate", hours: 0, url: "https://www.datacamp.com/certificate/DSA0017777710670", group: "Datacamp" },
+      { name: "Certificación Python Data Associate", hours: 0, url: "https://www.datacamp.com/certificate/PDA0019543684943", group: "Datacamp" },
+      { name: "Certificación SQL Associate", hours: 0, url: "https://www.datacamp.com/certificate/SQA0016084624497", group: "Datacamp" },
+      { name: "Desarrollador asociado de Python", hours: 0, url: "https://www.datacamp.com/certificate/PDEVA0015519511402", group: "Datacamp" },
+      /* Google */
+      { name: "Certificado Profesional de Análisis de Datos", hours: 180, url: "https://www.coursera.org/account/accomplishments/specialization/GTMMUMG0UANW", group: "Google" },
+      { name: "Certificado Profesional de Ciberseguridad ", hours: 180, url: "https://www.coursera.org/account/accomplishments/professional-cert/PYHW92UZ54EQ", group: "Google" },
+      { name: "Certificado Profesional de IA", hours: 8, url: "https://www.coursera.org/account/accomplishments/professional-cert/47PW482GRD6B", group: "Google" },
+      /* IBM */
+      { name: "Certificado de analítica de datos", hours: 60, url: "https://www.credly.com/badges/36d33284-cf63-48e6-9d18-4d429b4a3321", group: "IBM" },
+      { name: "Certificado de ciberseguridad", hours: 60, url: "https://www.credly.com/badges/6b1fed0c-0bd4-4c56-aa02-dc3a983c3188", group: "IBM" },
+      { name: "Certificado Profesional de Data Analyst", hours: 180, url: "https://www.coursera.org/account/accomplishments/professional-cert/7HKGVFQYDTAE", group: "IBM" },
+      { name: "Certificado Profesional de Data Science", hours: 180, url: "https://www.coursera.org/account/accomplishments/professional-cert/SV8X13MN0XOP", group: "IBM" },
+      { name: "Certificado Profesional de Deep Learning with PyTorch, Keras and Tensorflow", hours: 88, url: "https://www.coursera.org/account/accomplishments/professional-cert/S2HL6TBRERNX", group: "IBM" },
+      { name: "Certificado Profesional de Machine Learning", hours: 132, url: "https://www.coursera.org/account/accomplishments/professional-cert/Q0YM84OQ9OIA", group: "IBM" },
+      { name: "Especialización en Applied Data Science", hours: 70, url: "https://www.coursera.org/account/accomplishments/specialization/8FT41Z6XUUKK", group: "IBM" },
+      { name: "Especialización en Applied Data Science with R", hours: 92, url: "https://www.coursera.org/account/accomplishments/specialization/HXCZLBDHXO0L", group: "IBM" },
+      { name: "Especialización en Data Analysis and Visualization Foundations", hours: 43, url: "https://www.coursera.org/account/accomplishments/specialization/SD9Y6ZQA5MMX", group: "IBM" },
+      { name: "Especialización en Data Science Fundamentals with Python and SQL", hours: 78, url: "https://www.coursera.org/account/accomplishments/specialization/IAO227W2623Y", group: "IBM" },
+      { name: "Especialización en Introduction to Machine Learning", hours: 80, url: "https://www.coursera.org/account/accomplishments/specialization/XAUOMVGPJWW3", group: "IBM" },
+      /* MongoDB */
+      { name: "MongoDB Data Modeling Path", hours: 8, url: "https://learn.mongodb.com/c/doNdzy0FR1qXn97y1MsAeQ", group: "MongoDB" },
+      /* Postman */
+      { name: "API Beginner Path (v12) Certificate", hours: 8, url: "https://verify.skilljar.com/c/z3okhr6nxkpr", group: "Postman" },
+      { name: "API Documentation Path Certificate", hours: 8, url: "https://verify.skilljar.com/c/hmtbqameq49i", group: "Postman" },
+      { name: "API Prototyping Learning Path Certificate", hours: 8, url: "https://verify.skilljar.com/c/jszk2h45bzo2", group: "Postman" },
+      { name: "API Testing Path (v12) Certificate", hours: 8, url: "https://verify.skilljar.com/c/irfwf9adc2pm", group: "Postman" },
+      { name: "Enterprise Admin Path Certificate", hours: 8, url: "https://verify.skilljar.com/c/zqohv3cz9sfi", group: "Postman" },
+      /* The Linux Foundation */
+      { name: "LFC101: The Inclusive Speaker Orientation", hours: 2, url: "https://www.credly.com/badges/572dc56d-ce46-495f-825c-e49a587eb75b", group: "The Linux Foundation" },
+      { name: "LFC102: Inclusive Open Source Community Orientation", hours: 2, url: "https://www.credly.com/badges/bf03913d-042a-44f0-a4b0-14aa153d9cd5", group: "The Linux Foundation" },
+      { name: "LFC104: Ethics for Open Source Development", hours: 2, url: "https://www.credly.com/badges/95f22796-e36a-445a-89d1-950f8a9cc73b", group: "The Linux Foundation" },
+      { name: "LFC108: Cybersecurity Essentials", hours: 1, url: "https://www.credly.com/badges/751205dc-0ee0-41ad-9447-8b8fd4eaa67a", group: "The Linux Foundation" },
+      { name: "LFC111: Open Source Technical Documentation Essentials", hours: 3, url: "https://www.credly.com/badges/f6e0d315-5ba7-4d56-bbf4-7a3af8aa364f", group: "The Linux Foundation" },
+      { name: "LFC112: Creating Effective Documentation for Developers", hours: 3, url: "https://www.credly.com/badges/878511ee-c756-4e8e-a72a-9b2248353047", group: "The Linux Foundation" },
+      { name: "LFC191: Open Source Licensing Basics for Software Developers", hours: 2, url: "https://www.credly.com/badges/dbc412ed-a8cb-44db-b5b3-123a14cbd019", group: "The Linux Foundation" },
+      { name: "LFC193: Introduction to Open Source License Compliance Management", hours: 1, url: "https://www.credly.com/badges/2575978e-0bd0-480f-a4f7-f677edae71a8", group: "The Linux Foundation" },
+      { name: "LFC194: Implementing Open Source License Compliance Management", hours: 1, url: "https://www.credly.com/badges/953c5e8b-e63e-4a90-a007-1535d838068a", group: "The Linux Foundation" },
+      { name: "LFC202: Open Source Introduction", hours: 1, url: "https://www.credly.com/badges/81d577f7-5b7a-445d-b83e-bedd4125057e", group: "The Linux Foundation" },
+      { name: "LFC203: Open Source Business Strategy", hours: 1, url: "https://www.credly.com/badges/fe1d0126-33c4-4025-ada9-dacf52b61eff", group: "The Linux Foundation" },
+      { name: "LFC204: Effective Open Source Program Management", hours: 1, url: "https://www.credly.com/badges/7214ecbe-aad0-45d3-8cbb-8bdc353ed02b", group: "The Linux Foundation" },
+      { name: "LFC205: Open Source Development Practices", hours: 1, url: "https://www.credly.com/badges/7fab239d-d89d-4cd3-ac98-35ab60847ad6", group: "The Linux Foundation" },
+      { name: "LFC206: Open Source Compliance Programs", hours: 1, url: "https://www.credly.com/badges/dd6771e1-562f-4f65-845d-cda5eb7fbeae", group: "The Linux Foundation" },
+      { name: "LFC207: Collaborating Effectively with Open Source Projects", hours: 1, url: "https://www.credly.com/badges/a221cfa7-b22d-4ea8-bf84-c57edb041cfc", group: "The Linux Foundation" },
+      { name: "LFC208: Creating Open Source Projects", hours: 1, url: "https://www.credly.com/badges/f854c75f-e440-4805-9385-a7cff30c45d7", group: "The Linux Foundation" },
+      { name: "LFD102: A Beginner’s Guide to Open Source Software Development", hours: 2, url: "https://www.credly.com/badges/43607388-951e-4e38-a6ae-f061f999ee43", group: "The Linux Foundation" },
+      { name: "LFD103: A Beginner's Guide to Linux Kernel Development", hours: 12, url: "https://www.credly.com/badges/d3aa1647-d10c-4f5f-85b5-aa3e50f15fc1", group: "The Linux Foundation" },
+      { name: "LFD110: Introduction to RISC-V", hours: 15, url: "https://www.credly.com/badges/5556e1ed-5018-4150-af48-401ed9016a0f", group: "The Linux Foundation" },
+      { name: "LFD114: Porting Software to RISC-V", hours: 30, url: "https://www.credly.com/badges/cf2d5bc6-75e8-4842-b2a7-329902e1a191", group: "The Linux Foundation" },
+      { name: "LFD121: Developing Secure Software", hours: 16, url: "https://www.credly.com/badges/47fcf91d-225d-400a-a288-efc1f827925d", group: "The Linux Foundation" },
+      { name: "LFD123: Open Source RT-Thread RTOS on RISC-V", hours: 12, url: "https://www.credly.com/badges/24f7b5fb-6b9d-4d67-b227-445e42146da0", group: "The Linux Foundation" },
+      { name: "LFD125: Security for Software Development Managers", hours: 1, url: "https://www.credly.com/badges/b38d0fff-a6f6-481f-b02b-c24a2aac0f14", group: "The Linux Foundation" },
+      { name: "LFD140: GitHub for Open Standards Development", hours: 15, url: "https://www.credly.com/badges/5959d8c8-b552-4ef9-b84b-907b58a36e80", group: "The Linux Foundation" },
+      { name: "LFD201: Introduction to Open Source Development, Git and Linux", hours: 60, url: "https://www.credly.com/badges/e132ee95-3257-47c1-bf6d-2ea9b915b84b", group: "The Linux Foundation" },
+      { name: "LFD210: RISC-V Fundamentals", hours: 12, url: "https://www.credly.com/badges/a9a25c99-4c27-40fd-82e7-492a23b96dc0", group: "The Linux Foundation" },
+      { name: "LFD221: Open Source Essentials for Developers", hours: 15, url: "https://www.credly.com/badges/97464555-2b05-4b50-8cf9-c4dc91e082a3", group: "The Linux Foundation" },
+      { name: "LFD254: Containers for Developers and Quality Assurance", hours: 40, url: "https://www.credly.com/badges/337f3692-587e-40b6-a9ac-2f16d22c7145", group: "The Linux Foundation" },
+      { name: "LFD259: Kubernetes for Developers", hours: 35, url: "https://www.credly.com/badges/42e65404-ece1-49fc-ac81-67fb72afa849", group: "The Linux Foundation" },
+      { name: "LFD273: PyTorch Essentials: An Applications-First Approach", hours: 40, url: "https://www.credly.com/badges/cfac44c1-5686-4f0a-bd83-530e5b21baa9", group: "The Linux Foundation" },
+      { name: "LFEL1001: Understanding the EU Cyber Resilience Act (CRA)", hours: 1, url: "https://www.credly.com/badges/1256a575-1af9-449b-9b47-c333575cd6d4", group: "The Linux Foundation" },
+      { name: "LFEL1004: Authentication and Authorization for Web/API", hours: 1, url: "https://www.credly.com/badges/f36ef0d1-7b53-4d33-bf2f-95b0b32862d0", group: "The Linux Foundation" },
+      { name: "LFEL1005: Security Self-Assessments for Open Source Projects", hours: 1, url: "https://www.credly.com/badges/aa46c38d-c9eb-4f8a-87c2-4929524a91de", group: "The Linux Foundation" },
+      { name: "LFEL1006: Securing Projects with OpenSSF Scorecard", hours: 1, url: "https://www.credly.com/badges/7625a274-6fc0-4551-9800-804212f412b4", group: "The Linux Foundation" },
+      { name: "LFEL1007: Automating Supply Chain Security: SBOMs and Signatures", hours: 1, url: "https://www.credly.com/badges/4a70347b-de80-423a-b54c-f579940743f2", group: "The Linux Foundation" },
+      { name: "LFEL1011: OpenAPI Fundamentals", hours: 1, url: "https://www.credly.com/badges/18d2a665-d996-44b5-b4dc-520a0982da90", group: "The Linux Foundation" },
+      { name: "LFEL1014: Scaling Cloud Native Applications with KEDA", hours: 1, url: "https://www.credly.com/badges/9b5303ed-a154-4b70-8b26-936079e57fec", group: "The Linux Foundation" },
+      { name: "LFS101: Introduction to Linux", hours: 60, url: "https://www.credly.com/badges/1f5efadd-5286-48c0-996a-18f53768b753", group: "The Linux Foundation" },
+      { name: "LFS116: PyTorch and Deep Learning for Decision Makers", hours: 3, url: "https://www.credly.com/badges/adc5b9a8-ea33-4e82-b8d4-8d3695ff40fe", group: "The Linux Foundation" },
+      { name: "LFS144: Introduction to Istio", hours: 20, url: "https://www.credly.com/badges/47b92e7b-15d5-4723-980e-dd83e32fda6f", group: "The Linux Foundation" },
+      { name: "LFS157: Introduction to Serverless on Kubernetes", hours: 12, url: "https://www.credly.com/badges/b2d2b66d-8397-4515-a3f1-851fb90150c5", group: "The Linux Foundation" },
+      { name: "LFS158: Introduction to Kubernetes", hours: 15, url: "https://www.credly.com/badges/170425e1-5a38-457a-8397-cfb81054fa6f", group: "The Linux Foundation" },
+      { name: "LFS162: Introduction to DevOps and Site Reliability Engineering", hours: 10, url: "https://www.credly.com/badges/e5d9c35d-21e6-4984-a430-990179351bf7", group: "The Linux Foundation" },
+      { name: "LFS169: Introduction to GitOps", hours: 10, url: "https://www.credly.com/badges/76260d17-e56e-4b18-87e8-bca6e4a94550", group: "The Linux Foundation" },
+      { name: "LFS170: Blockchain: Understanding Its Uses and Implications", hours: 16, url: "https://www.credly.com/badges/74a1791f-2d7b-4538-8651-aec66f82d72c", group: "The Linux Foundation" },
+      { name: "LFS180: Introduction to DevSecOps for Managers", hours: 20, url: "https://www.credly.com/badges/f6a597c7-129c-4b5d-aa58-1c6c1027200f", group: "The Linux Foundation" },
+      { name: "LFS182: Securing Your Software Supply Chain with Sigstore", hours: 8, url: "https://www.credly.com/badges/be52dbdb-d42e-4a76-87a6-5720eb6b6e5e", group: "The Linux Foundation" },
+      { name: "LFS183: Introduction to Zero Trust", hours: 3, url: "https://www.credly.com/badges/6c4abcd6-cc59-43af-97a8-ecae330982a3", group: "The Linux Foundation" },
+      { name: "LFS184: Introduction to JavaScript Security", hours: 10, url: "https://www.credly.com/badges/2c9e8112-27fa-498e-90c1-6f269e0dc9ff", group: "The Linux Foundation" },
+      { name: "LFS200: Fundamentals of Open Source IT and Cloud Computing", hours: 10, url: "https://www.credly.com/badges/b80cbc47-2c64-47bf-987c-c4de859957eb", group: "The Linux Foundation" },
+      { name: "LFS203: Linux for Cloud Technicians Essentials", hours: 40, url: "https://www.credly.com/badges/bab6348f-b64a-4375-a128-2b3427452396", group: "The Linux Foundation" },
+      { name: "LFS207: Linux System Administration Essentials", hours: 50, url: "https://www.credly.com/badges/37ab2173-0784-46a1-b065-24368724b224", group: "The Linux Foundation" },
+      { name: "LFS241: Monitoring Systems and Services with Prometheus", hours: 20, url: "https://www.credly.com/badges/e73c508f-aedd-4d45-8276-3da8ad49d543", group: "The Linux Foundation" },
+      { name: "LFS242: Cloud Native Logging with Fluentd and Fluent Bit", hours: 25, url: "https://www.credly.com/badges/03dceda7-b501-49e6-b731-9cdcdc7edceb", group: "The Linux Foundation" },
+      { name: "LFS243: Service Mesh Fundamentals", hours: 15, url: "https://www.credly.com/badges/5b8ff043-5d0a-41b7-810c-c66855ac0941", group: "The Linux Foundation" },
+      { name: "LFS244: Managing Kubernetes Applications with Helm", hours: 25, url: "https://www.credly.com/badges/b8e71ac2-031d-40e8-a349-29fb3e04f386", group: "The Linux Foundation" },
+      { name: "LFS245: Istio Service Mesh Essentials", hours: 20, url: "https://www.credly.com/badges/96ef1dd4-9d4e-431f-aff9-760a01e498ec", group: "The Linux Foundation" },
+      { name: "LFS250: Kubernetes and Cloud Native Essentials", hours: 8, url: "https://www.credly.com/badges/86d84486-1c78-4366-94f9-d9920e4c4be7", group: "The Linux Foundation" },
+      { name: "LFS253: Containers Fundamentals", hours: 40, url: "https://www.credly.com/badges/2dbd011c-5145-4431-9abd-56133eb75384", group: "The Linux Foundation" },
+      { name: "LFS255: Mastering Kubernetes Security with Kyverno", hours: 30, url: "https://www.credly.com/badges/9a35dd5c-f3ff-4a59-9bb3-13cc1f0507c1", group: "The Linux Foundation" },
+      { name: "LFS256: DevOps and Workflow Management with Argo", hours: 16, url: "https://www.credly.com/badges/c97e44f4-a591-4923-89a6-c1e19f8d59a5", group: "The Linux Foundation" },
+      { name: "LFS257: Mastering Kubernetes Event-Driven Autoscaling with KEDA", hours: 20, url: "https://www.credly.com/badges/263ac1f1-a0b4-4021-9ff9-a687bc4c3213", group: "The Linux Foundation" },
+      { name: "LFS258: Kubernetes Fundamentals", hours: 35, url: "https://www.credly.com/badges/757eca08-74c9-4e9e-a236-08c3ed118c96", group: "The Linux Foundation" },
+      { name: "LFS260: Kubernetes Security Essentials", hours: 26, url: "https://www.credly.com/badges/440a41c5-dc1b-47b9-a0d6-ddd5cb2282b4", group: "The Linux Foundation" },
+      { name: "LFS261: DevOps and SRE Fundamentals: Implementing Continuous Delivery", hours: 25, url: "https://www.credly.com/badges/debdf9ce-3def-442a-a5f1-9f7b378adba7", group: "The Linux Foundation" },
+      { name: "LFS262: Implementing DevSecOps", hours: 35, url: "https://www.credly.com/badges/e67f9b41-ca2d-4f63-88eb-359da0ff10d3", group: "The Linux Foundation" },
+      { name: "LFS267: Jenkins Essentials", hours: 20, url: "https://www.credly.com/badges/8d303306-04f2-4e01-86cc-7a0c0c6ca83c", group: "The Linux Foundation" },
+      { name: "LFS268: CI/CD with Jenkins X", hours: 20, url: "https://www.credly.com/badges/e7e65719-7d83-40f0-9fea-ee09c1658f94", group: "The Linux Foundation" },
+      { name: "LFS269: GitOps: Continuous Delivery on Kubernetes with Flux", hours: 20, url: "https://www.credly.com/badges/d2de4a7f-1eaa-49ea-b2f4-e5b249665885", group: "The Linux Foundation" },
+      { name: "LFS270: Hyperledger Fabric: Design, Develop, and Deploy", hours: 25, url: "https://www.credly.com/badges/b6db75b2-3f62-497d-a4cf-7249b9d11664", group: "The Linux Foundation" },
+      { name: "LFW111: Introduction to Node.js", hours: 7, url: "https://www.credly.com/badges/c9046e47-34bc-4d9c-88ba-3d8aa13ab877", group: "The Linux Foundation" },
+      { name: "SC108: Formatting with Markdown", hours: 0, url: "https://www.credly.com/badges/076a4fd8-ceb3-41a7-8918-1eedea1744e4", group: "The Linux Foundation" },
+      { name: "SKF100: Understanding the OWASP® Top 10 Security Threats", hours: 12, url: "https://www.credly.com/badges/69107593-aa0d-4a6b-b1e6-852fc018ecec", group: "The Linux Foundation" },
+      { name: "SKF200: Mastering Infrastructure Security: Strategies, Tools, and Practices", hours: 24, url: "https://www.credly.com/badges/a5f17d5b-f2e0-4c9d-9702-6a268348c883", group: "The Linux Foundation" },
+      /* UPV/EHU */
+      { name: "LF-UPV-101x: Introducción a Linux", hours: 98, url: "https://courses.edx.org/certificates/91dbcddcb60a4d378ff2dc77c88bfe68", group: "Universitat Politècnica de València (UPV)" },
+      { name: "PY101x: Python: aprender a programar", hours: 32, url: "https://courses.edx.org/certificates/7b2cd5318a644846aa7e343806627a3f", group: "Universitat Politècnica de València (UPV)" }
+    ];
+
+    function renderCourses(courseList, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+
+      const groups = courseList.reduce((acc, course) => {
+        const groupName = course.group || "Ungrouped";
+        if (!acc[groupName]) acc[groupName] = [];
+        acc[groupName].push(course);
+        return acc;
+      }, {});
+
+      Object.entries(groups).forEach(([groupName, items]) => {
+        const table = document.createElement("table");
+
+        const caption = document.createElement("caption");
+        caption.textContent = groupName;
+        table.appendChild(caption);
+
+        table.innerHTML += `
+          <colgroup>
+            <col style="width: 75%;" />
+            <col style="width: 25%;" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Curs</th>
+              <th class="hours">Hores</th>
+            </tr>
+          </thead>
+        `;
+
+        const tbody = document.createElement("tbody");
+        let totalHours = 0;
+
+        items.forEach((course) => {
+          const hours = Number(course.hours) || 0;
+          totalHours += hours;
+
+          const row = document.createElement("tr");
+
+          const nameCell = document.createElement("td");
+          const link = document.createElement("a");
+          link.href = course.url;
+          link.textContent = course.name;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          nameCell.appendChild(link);
+
+          const hoursCell = document.createElement("td");
+          hoursCell.className = "hours";
+          hoursCell.textContent = hours;
+
+          row.append(nameCell, hoursCell);
+          tbody.appendChild(row);
+        });
+
+        table.appendChild(tbody);
+
+        const tfoot = document.createElement("tfoot");
+        tfoot.innerHTML = `
+          <tr>
+            <td>Total hores</td>
+            <td class="hours">${totalHours}</td>
+          </tr>
+        `;
+        table.appendChild(tfoot);
+
+        container.appendChild(table);
+      });
+    }
+
+    renderCourses(courses, "course-tables");
+  </script>
+</body>
+</html>
